@@ -58,6 +58,19 @@ python scripts/qa_audit.py out/sample_vi.pptx --strict --json
 python scripts/render_slides.py out/sample_vi.pptx --out-dir out/slides_vi --grid docs/preview_grid.png --json
 ```
 
+## Render Prerequisites & Troubleshooting
+
+Tier 2 rasterization (`scripts/render_slides.py`) needs exactly one backend: **Microsoft PowerPoint via COM** (Windows, `pip install -e ".[windows]"`) or **LibreOffice** as `soffice` / `libreoffice` on `PATH` plus `pymupdf`. If neither is present the renderer raises one explicit `RuntimeError` — it never retries and never silently re-run with a different backend.
+
+The usual Windows failure is a **wedged PowerPoint automation instance**, not a bad deck. Its signature is `PowerPoint could not open the file` (or a hang) for *every* deck, including decks that were rendering successfully a moment earlier and render again after the stuck instance dies. When several different, valid decks fail with the same message, suspect the application instance first:
+
+```bat
+tasklist /FI "IMAGENAME eq POWERPNT.EXE"
+taskkill /F /PID <pid_from_above>
+```
+
+Save and close any interactive PowerPoint windows before killing, and kill the single offending PID rather than all `POWERPNT.EXE` processes. Re-run the export on a small deck to confirm recovery. Because the renderer deliberately does not retry, a failure that persists across different decks and a fresh instance is a real deck or environment defect — read the reported error instead of looping.
+
 ## 13 Layout Archetypes
 
 | # | Archetype | Role in Deck |

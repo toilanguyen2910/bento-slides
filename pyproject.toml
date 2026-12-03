@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bento-slides"
-version = "1.0.0"
+version = "1.0.1"
 description = "Create editable 16:9 PowerPoint (.pptx) decks with cool ice-white bento cards, semantic pastel accents, dark navy bookends, custom charts, and automated visual QA."
 readme = "README.md"
 license = { text = "MIT" }

@@ -1025,7 +1025,16 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _ensure_utf8_stdout() -> None:
+    """Force UTF-8 CLI output so non-ASCII archetypes/messages never crash a cp1252 console."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _ensure_utf8_stdout()
     args = _build_parser().parse_args(argv)
     exp = [a.strip() for a in args.expected_archetypes.split(",") if a.strip()] if args.expected_archetypes else None
     report = audit_presentation(args.pptx, expected_archetypes=exp, expected_font=args.font, strict=args.strict)

@@ -1,5 +1,32 @@
 #!/usr/bin/env python3
-"""Tier 2 slide rasterizer (PowerPoint COM on Windows, soffice + PyMuPDF fallback), pixel QA, and 4-column contact sheet."""
+"""Tier 2 slide rasterizer (PowerPoint COM on Windows, soffice + PyMuPDF fallback), pixel QA, and 4-column contact sheet.
+
+Prerequisites and troubleshooting
+---------------------------------
+Tier 2 needs one of:
+
+1. **Microsoft PowerPoint via COM** (Windows only, requires `pywin32`). A *wedged* automation
+   instance is the most common failure mode: it raises `PowerPoint could not open the file` (or the
+   COM call hangs) for every deck you hand it, including decks that opened fine minutes earlier and
+   will open fine again once the stuck instance dies. Repeated identical failures across several
+   different, valid decks point at the application instance, not at the file.
+   Check and recover:
+
+```text
+tasklist /FI "IMAGENAME eq POWERPNT.EXE"     # note the PID
+taskkill /F /PID <pid>                       # kill only a wedged automation instance
+```
+
+   Close any interactive PowerPoint windows first, save your work, and prefer killing the specific
+   PID over `taskkill /IM POWERPNT.EXE`. Confirm recovery by exporting one small deck twice; if the
+   second run succeeds, the instance was the problem.
+2. **LibreOffice** (`soffice` or `libreoffice` on `PATH`) plus `pymupdf`. If neither tool is on
+   `PATH`, Tier 2 cannot run at all; install LibreOffice or render on a Windows host with PowerPoint.
+
+Missing prerequisites raise a single explicit `RuntimeError`. This module intentionally does **not**
+retry or silently switch backends: a real defect (corrupt package, off-slide shape, missing font) must
+stay visible instead of being masked by retries.
+"""
 
 from __future__ import annotations
 
@@ -288,7 +315,16 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _ensure_utf8_stdout() -> None:
+    """Force UTF-8 CLI output so non-ASCII deck paths never crash a cp1252 console."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _ensure_utf8_stdout()
     args = _build_parser().parse_args(argv)
     res = render_pptx(args.pptx, args.out_dir, width=args.width, height=args.height, contact_sheet=args.grid)
     if args.json:
