@@ -1,0 +1,168 @@
+{
+  "version": "1.0.0",
+  "license": "ISC (lucide-static)",
+  "mask_size": 256,
+  "default_fallback": "sparkles",
+  "icons": {
+    "activity": {
+      "svg": "svg/activity.svg",
+      "mask": "masks/activity.png",
+      "aliases": ["pulse", "metrics", "telemetry", "monitor-pulse", "throughput", "hoạt động", "tần suất", "nhịp độ", "theo dõi"]
+    },
+    "alert-triangle": {
+      "svg": "svg/alert-triangle.svg",
+      "mask": "masks/alert-triangle.png",
+      "aliases": ["alert", "warning", "triangle-alert", "bottleneck", "risk", "critical", "cảnh báo", "nghẽn", "rủi ro", "nguy cơ", "quá tải"]
+    },
+    "arrow-right": {
+      "svg": "svg/arrow-right.svg",
+      "mask": "masks/arrow-right.png",
+      "aliases": ["next", "forward", "flow", "arrow", "direction", "tiếp theo", "mũi tên", "chuyển tiếp", "quy trình"]
+    },
+    "award": {
+      "svg": "svg/award.svg",
+      "mask": "masks/award.png",
+      "aliases": ["medal", "badge", "excellence", "winner", "achievement", "quality", "giải thưởng", "huy chương", "chất lượng", "thành tích"]
+    },
+    "bar-chart-3": {
+      "svg": "svg/bar-chart-3.svg",
+      "mask": "masks/bar-chart-3.png",
+      "aliases": ["bar-chart", "chart", "chart-column", "chart-bar", "analytics", "statistics", "bars", "biểu đồ", "thống kê", "phân tích", "cột"]
+    },
+    "calendar": {
+      "svg": "svg/calendar.svg",
+      "mask": "masks/calendar.png",
+      "aliases": ["date", "schedule", "timeline", "roadmap", "month", "lịch", "ngày", "kế hoạch", "lịch trình", "thời biểu"]
+    },
+    "check-circle-2": {
+      "svg": "svg/check-circle-2.svg",
+      "mask": "masks/check-circle-2.png",
+      "aliases": ["check-circle", "circle-check", "circle-check-big", "check", "done", "verified", "pass", "hoàn thành", "đạt", "xác nhận", "hợp lệ"]
+    },
+    "circle-dot": {
+      "svg": "svg/circle-dot.svg",
+      "mask": "masks/circle-dot.png",
+      "aliases": ["dot", "bullet", "node", "point", "focus", "điểm", "nút", "trọng tâm"]
+    },
+    "clock": {
+      "svg": "svg/clock.svg",
+      "mask": "masks/clock.png",
+      "aliases": ["time", "wait", "waiting", "duration", "latency", "delay", "hours", "thời gian", "chờ đợi", "giờ", "độ trễ", "thời lượng"]
+    },
+    "compass": {
+      "svg": "svg/compass.svg",
+      "mask": "masks/compass.png",
+      "aliases": ["navigation", "explore", "strategy", "orientation", "direction", "định hướng", "la bàn", "chiến lược", "khám phá"]
+    },
+    "cpu": {
+      "svg": "svg/cpu.svg",
+      "mask": "masks/cpu.png",
+      "aliases": ["chip", "compute", "ai", "model", "automation", "engine", "xử lý", "tính toán", "mô hình", "tự động hóa"]
+    },
+    "database": {
+      "svg": "svg/database.svg",
+      "mask": "masks/database.png",
+      "aliases": ["data", "storage", "sql", "dataset", "records", "dữ liệu", "cơ sở dữ liệu", "lưu trữ", "mẫu khảo sát"]
+    },
+    "file-text": {
+      "svg": "svg/file-text.svg",
+      "mask": "masks/file-text.png",
+      "aliases": ["document", "report", "paper", "notes", "survey", "báo cáo", "tài liệu", "phiếu", "ghi chú", "bài báo"]
+    },
+    "filter": {
+      "svg": "svg/filter.svg",
+      "mask": "masks/filter.png",
+      "aliases": ["funnel", "screening", "sift", "segment", "lọc", "phân loại", "sàng lọc"]
+    },
+    "gauge": {
+      "svg": "svg/gauge.svg",
+      "mask": "masks/gauge.png",
+      "aliases": ["speedometer", "kpi", "capacity", "utilization", "load", "hiệu suất", "công suất", "tải trọng", "đo lường"]
+    },
+    "globe": {
+      "svg": "svg/globe.svg",
+      "mask": "masks/globe.png",
+      "aliases": ["world", "international", "web", "network", "global", "quốc tế", "toàn cầu", "thế giới", "mạng lưới"]
+    },
+    "layers": {
+      "svg": "svg/layers.svg",
+      "mask": "masks/layers.png",
+      "aliases": ["stack", "architecture", "tiers", "levels", "categories", "lớp", "cấu trúc", "tầng", "hệ thống"]
+    },
+    "lightbulb": {
+      "svg": "svg/lightbulb.svg",
+      "mask": "masks/lightbulb.png",
+      "aliases": ["idea", "insight", "innovation", "tip", "recommendation", "ý tưởng", "đề xuất", "sáng kiến", "giải pháp"]
+    },
+    "list-checks": {
+      "svg": "svg/list-checks.svg",
+      "mask": "masks/list-checks.png",
+      "aliases": ["checklist", "criteria", "tasks", "requirements", "steps", "danh sách", "tiêu chí", "kiểm tra", "nhiệm vụ"]
+    },
+    "map-pin": {
+      "svg": "svg/map-pin.svg",
+      "mask": "masks/map-pin.png",
+      "aliases": ["location", "place", "terminal", "station", "zone", "vị trí", "địa điểm", "nhà ga", "khu vực"]
+    },
+    "monitor": {
+      "svg": "svg/monitor.svg",
+      "mask": "masks/monitor.png",
+      "aliases": ["screen", "kiosk", "display", "desktop", "counter", "terminal-screen", "màn hình", "quầy", "thiết bị", "hiển thị"]
+    },
+    "plane": {
+      "svg": "svg/plane.svg",
+      "mask": "masks/plane.png",
+      "aliases": ["flight", "airport", "aviation", "travel", "departure", "airline", "sân bay", "chuyến bay", "hàng không", "máy bay"]
+    },
+    "search": {
+      "svg": "svg/search.svg",
+      "mask": "masks/search.png",
+      "aliases": ["inspect", "find", "research", "audit", "lookup", "tìm kiếm", "nghiên cứu", "khảo sát", "kiểm toán"]
+    },
+    "settings": {
+      "svg": "svg/settings.svg",
+      "mask": "masks/settings.png",
+      "aliases": ["gear", "cog", "config", "operations", "system", "cài đặt", "vận hành", "cấu hình", "điều chỉnh"]
+    },
+    "shield-check": {
+      "svg": "svg/shield-check.svg",
+      "mask": "masks/shield-check.png",
+      "aliases": ["shield", "security", "safety", "reliability", "trust", "an ninh", "an toàn", "bảo mật", "độ tin cậy"]
+    },
+    "signpost": {
+      "svg": "svg/signpost.svg",
+      "mask": "masks/signpost.png",
+      "aliases": ["signage", "wayfinding", "guide", "directions", "biển báo", "chỉ dẫn", "hướng dẫn", "bảng hiệu"]
+    },
+    "sliders": {
+      "svg": "svg/sliders.svg",
+      "mask": "masks/sliders.png",
+      "aliases": ["sliders-horizontal", "controls", "parameters", "tuning", "weights", "tham số", "điều phối", "tinh chỉnh", "trọng số"]
+    },
+    "sparkles": {
+      "svg": "svg/sparkles.svg",
+      "mask": "masks/sparkles.png",
+      "aliases": ["highlight", "magic", "ai-enhance", "clean", "featured", "nổi bật", "tinh gọn", "điểm nhấn"]
+    },
+    "target": {
+      "svg": "svg/target.svg",
+      "mask": "masks/target.png",
+      "aliases": ["goal", "objective", "kpi-target", "accuracy", "aim", "mục tiêu", "đích", "độ chính xác"]
+    },
+    "trending-up": {
+      "svg": "svg/trending-up.svg",
+      "mask": "masks/trending-up.png",
+      "aliases": ["growth", "increase", "impact", "rise", "improvement", "tăng trưởng", "cải thiện", "tác động", "xu hướng"]
+    },
+    "users": {
+      "svg": "svg/users.svg",
+      "mask": "masks/users.png",
+      "aliases": ["people", "passengers", "staff", "team", "crowd", "customers", "hành khách", "nhân sự", "người dùng", "khách hàng", "nhóm"]
+    },
+    "zap": {
+      "svg": "svg/zap.svg",
+      "mask": "masks/zap.png",
+      "aliases": ["fast", "speed", "energy", "efficiency", "instant", "bolt", "tốc độ", "nhanh", "hiệu quả", "năng lượng"]
+    }
+  }
+}

@@ -1,0 +1,386 @@
+theme:
+  heading_font: "Segoe UI"
+  body_font: "Segoe UI"
+  section_colors: ["blue", "green", "peach", "lavender", "green"]
+  show_slide_numbers: false
+
+slides:
+  - archetype: cover_hero
+    top_left: "Học viện Hàng không Việt Nam • Khoa Quản trị Kinh doanh"
+    top_right: "GVHD: TS. Trần Minh Hoàng"
+    eyebrow: "BÁO CÁO NGHIÊN CỨU KHOA HỌC"
+    title: "Tối Ưu Hóa Thời Gian Chờ Làm Thủ Tục Hàng Không Tại Nhà Ga T1"
+    subtitle: "Ứng dụng Mô hình Hàng đợi M/M/c và Hồi quy Tuyến tính Bội OLS tại Sân bay Tân Sơn Nhất"
+    bottom_left: "Nhóm 12 • Khoa Khai thác Hàng không"
+    bottom_right: "TP. Hồ Chí Minh • Tháng 12/2026"
+
+  - archetype: table_plus_agenda
+    section: 1
+    section_label: "Phần 1: Mở đầu"
+    micro_topic: "Thành viên & Cấu trúc báo cáo"
+    title: "Nhóm 12 Triển Khai Nghiên Cứu Theo 5 Trụ Cột Định Lượng"
+    left_card:
+      title: "Phân công thành viên thực hiện"
+      color: "blue"
+      table:
+        columns: ["Thành viên", "Vai trò", "Phụ trách chính"]
+        col_widths: [2.1, 1.4, 2.2]
+        rows:
+          - highlight: true
+            cells: ["Vũ Hoàng Khôi Nguyên", "Nhóm trưởng", "Mô hình M/M/c & Hồi quy OLS"]
+          - cells: ["Nguyễn Minh Anh", "Khảo sát", "Bấm giờ 7 lượt thực địa T1"]
+          - cells: ["Trần Gia Bảo", "Dữ liệu", "Làm sạch & Kiểm định SPSS"]
+          - cells: ["Lê Thảo Vy", "Giải pháp", "Chuẩn hóa IATA LoS & Đề xuất"]
+    right_agenda:
+      title: "Cấu trúc 5 phần của báo cáo"
+      color: "lavender"
+      items:
+        - "1. Mở đầu: Tính cấp thiết & Mục tiêu"
+        - "2. Mô hình: Hàng đợi M/M/c & 4 nhân tố"
+        - "3. Phương pháp: Bấm giờ 7 lượt & N = 48"
+        - "4. Kết quả: Phân bố LoS E & Trọng số β"
+        - "5. Giải pháp: 4 ưu tiên hành động & Tổng kết"
+
+  - archetype: rationale_photo_objectives
+    section: 1
+    section_label: "Phần 1: Mở đầu"
+    micro_topic: "Tính cấp thiết & Mục tiêu"
+    title: "Ùn Tắc Giờ Cao Điểm Tạo Áp Lực Lớn Lên Quầy Check-in"
+    left_top:
+      title: "Tính cấp thiết của đề tài"
+      color: "peach"
+      bullets:
+        - lead: "Áp lực công suất"
+          text: "Lưu lượng nội địa nhà ga T1 vượt ngưỡng thiết kế vào khung 05:30–08:30."
+        - lead: "Điểm nghẽn thủ tục"
+          text: "Hành khách mang hành lý ký gửi dồn vào hàng chờ quầy truyền thống."
+        - lead: "Khoảng trống đo lường"
+          text: "Thiếu dữ liệu thực nghiệm gắn chuẩn mức phục vụ IATA LoS tại hiện trường."
+    left_bottom:
+      image: "assets/sample_terminal_scene.png"
+    right_card:
+      title: "4 mục tiêu nghiên cứu cốt lõi"
+      color: "blue"
+      objectives:
+        - "Đo lường thực tế Wq, Ws, Wt trong khung giờ cao điểm sáng."
+        - "Đánh giá mức phục vụ hiện tại theo phân hạng IATA LoS A–E."
+        - "Kiểm định 4 nhân tố ảnh hưởng sự hài lòng hành khách bằng OLS."
+        - "Đề xuất phương án phân luồng Kiosk và điều phối quầy linh hoạt."
+
+  - archetype: process_formula_vs_severity_table
+    section: 2
+    section_label: "Phần 2: Cơ sở lý thuyết"
+    micro_topic: "Mô hình M/M/c & Chuẩn IATA LoS"
+    title: "Mô Hình M/M/c Và Chuẩn IATA Định Lượng Điểm Nghẽn"
+    left_card:
+      title: "Cấu trúc hệ thống hàng đợi M/M/c"
+      color: "green"
+      nodes:
+        - title: "Dòng đến (λ)"
+          subtitle: "Khách / phút"
+          color: "white"
+        - title: "Xếp hàng (Wq)"
+          subtitle: "Chờ tới lượt"
+          color: "peach"
+        - title: "c Quầy (μ)"
+          subtitle: "Phục vụ (Ws)"
+          color: "blue"
+      equation: "ρ = λ / (c · μ) < 1   |   Wt = Wq + Ws"
+      caption: "Khi hệ số sử dụng ρ tiệm cận 1, thời gian chờ Wq tăng phi tuyến và đẩy trễ dây chuyền sang soi chiếu an ninh."
+    right_card:
+      title: "Phân hạng Mức phục vụ IATA (LoS)"
+      columns: ["Mức", "Thời gian chờ", "Trạng thái vận hành"]
+      col_widths: [1.3, 1.7, 2.4]
+      rows:
+        - severity: "green"
+          cells: ["LoS A–B", "≤ 10 phút", "Tối ưu • Thông thoáng"]
+        - severity: "blue"
+          cells: ["LoS C", "11 – 20 phút", "Ổn định • Chấp nhận được"]
+        - severity: "peach"
+          cells: ["LoS D", "21 – 30 phút", "Cảnh báo • Bắt đầu quá tải"]
+        - severity: "coral"
+          cells: ["LoS E", "> 30 phút", "Nghẽn nặng • Mất hài lòng"]
+
+  - archetype: bento_2x2_to_target
+    section: 2
+    section_label: "Phần 2: Mô hình nghiên cứu"
+    micro_topic: "Các biến độc lập & Biến phụ thuộc"
+    title: "4 Nhóm Nhân Tố Tác Động Trực Tiếp Đến Sự Hài Lòng"
+    cards:
+      - icon: "clock"
+        color: "blue"
+        title: "QL — Độ dài & thời gian chờ"
+        description: "Cảm nhận chiều dài hàng đợi và thời lượng chờ thực tế tại quầy."
+      - icon: "zap"
+        color: "green"
+        title: "SS — Tốc độ xử lý quầy"
+        description: "Thao tác nghiệp vụ, cân hành lý và tốc độ phục vụ của nhân viên."
+      - icon: "signpost"
+        color: "lavender"
+        title: "PP — Quy trình & biển báo"
+        description: "Độ rõ ràng bảng chỉ dẫn, phân làn ưu tiên và hướng dẫn thủ tục."
+      - icon: "monitor"
+        color: "peach"
+        title: "CA — Hỗ trợ Kiosk & App"
+        description: "Mức độ sẵn sàng của quầy tự làm thủ tục và check-in trực tuyến."
+    target:
+      eyebrow: "BIẾN PHỤ THUỘC"
+      title: "CS — Sự Hài Lòng Hành Khách"
+      formula: "CS = β₀ + β₁·QL + β₂·SS + β₃·PP + β₄·CA + ε"
+
+  - archetype: pipeline_4step_stat_strip
+    section: 3
+    section_label: "Phần 3: Phương pháp"
+    micro_topic: "Quy trình khảo sát thực địa"
+    title: "Quy Trình Thu Thập 4 Bước Đảm Bảo Độ Tin Cậy Thực Nghiệm"
+    steps:
+      - eyebrow: "BƯỚC 1"
+        title: "Chọn điểm đo"
+        description: "Xác định cụm quầy nội địa nhà ga T1 khung 06:00–08:30."
+        color: "blue"
+      - eyebrow: "BƯỚC 2"
+        title: "Bấm giờ 7 lượt"
+        description: "Ghi nhận mốc vào hàng, tới quầy và rời quầy từng đợt."
+        color: "peach"
+      - eyebrow: "BƯỚC 3"
+        title: "Khảo sát N = 48"
+        description: "Phát phiếu Likert 5 mức đo cảm nhận QL, SS, PP, CA."
+        color: "lavender"
+      - eyebrow: "BƯỚC 4"
+        title: "Kiểm định SPSS"
+        description: "Chạy Cronbach's α, Pearson và hồi quy đa biến OLS."
+        color: "green"
+    stat_strip:
+      left:
+        prefix: "Cỡ mẫu định lượng"
+        value: "N = 48 phiếu hợp lệ • 7 lượt bấm giờ thực địa"
+        color: "blue"
+      right:
+        prefix: "Công cụ phân tích"
+        value: "Thang Likert 5 điểm • Độ tin cậy α ≥ 0,70"
+        color: "peach"
+
+  - archetype: horizontal_track_bars
+    section: 4
+    section_label: "Phần 4: Kết quả (1/4)"
+    micro_topic: "Phân bố thời gian chờ"
+    title: "39,6% Hành Khách Chờ Trên 30 Phút (Mức LoS E)"
+    bars:
+      - label: "≤ 10 phút (LoS A–B)"
+        pct: 12.5
+        value_label: "12,5% (6 khách)"
+        color: "green"
+      - label: "11 – 20 phút (LoS C)"
+        pct: 22.9
+        value_label: "22,9% (11 khách)"
+        color: "blue"
+      - label: "21 – 30 phút (LoS D)"
+        pct: 25.0
+        value_label: "25,0% (12 khách)"
+        color: "peach"
+      - label: "> 30 phút (LoS E)"
+        pct: 39.6
+        value_label: "39,6% (19 khách)"
+        color: "coral"
+    footer_left: "Tổng mẫu: N = 48 hành khách tại khu vực quầy truyền thống."
+    footer_right: "64,6% hành khách chịu trễ từ mức cảnh báo LoS D trở lên"
+    footer_right_color: "peach"
+
+  - archetype: stacked_column_chart
+    section: 4
+    section_label: "Phần 4: Kết quả (2/4)"
+    micro_topic: "Bấm giờ 7 lượt thực tế"
+    title: "Chờ Hàng (Wq) Chiếm 70% Tổng Thời Gian, Đỉnh 40,5 Phút"
+    legend:
+      - label: "Chờ trong hàng (Wq)"
+        color: "blue"
+      - label: "Phục vụ tại quầy (Ws)"
+        color: "peach"
+    kpi_strip: "Trung bình: Wq = 18,1p • Ws = 7,9p • Tổng Wt = 26,0p"
+    y_max: 46.0
+    columns:
+      - label: "Lượt 1"
+        sublabel: "06:05"
+        series_a: 11.4
+        series_b: 7.2
+        total_label: "18,6p"
+      - label: "Lượt 2"
+        sublabel: "06:25"
+        series_a: 15.8
+        series_b: 7.8
+        total_label: "23,6p"
+      - label: "Lượt 3"
+        sublabel: "06:45"
+        series_a: 19.2
+        series_b: 8.1
+        total_label: "27,3p"
+      - label: "Lượt 4"
+        sublabel: "07:05"
+        series_a: 16.5
+        series_b: 7.5
+        total_label: "24,0p"
+      - label: "Lượt 5"
+        sublabel: "Mở 4 quầy"
+        series_a: 6.8
+        series_b: 6.4
+        total_label: "13,2p"
+        highlight_color: "green"
+      - label: "Lượt 6"
+        sublabel: "07:45"
+        series_a: 24.8
+        series_b: 8.9
+        total_label: "33,7p"
+      - label: "Lượt 7"
+        sublabel: "Cao điểm"
+        series_a: 32.0
+        series_b: 8.5
+        total_label: "40,5p"
+        highlight_color: "coral"
+    callout:
+      lead: "Đối chứng thực nghiệm"
+      text: "Khi bổ sung đủ 4 quầy ở Lượt 5, tổng thời gian Wt giảm 67% (13,2p so với đỉnh 40,5p ở Lượt 7)."
+      color: "peach"
+
+  - archetype: academic_stats_table
+    section: 4
+    section_label: "Phần 4: Kết quả (3/4)"
+    micro_topic: "Độ tin cậy & Tương quan"
+    title: "Các Thang Đo Đạt Chuẩn Tin Cậy Và Tương Quan Tuyến Tính Chặt Với CS"
+    columns: ["Biến nghiên cứu", "Số mục hỏi", "Cronbach's α", "Hệ số r (với CS)", "Mức ý nghĩa (p)"]
+    col_widths: [3.2, 1.3, 1.5, 1.8, 1.7]
+    rows:
+      - highlight: true
+        cells:
+          - "SS — Tốc độ xử lý quầy"
+          - "4"
+          - text: "0,842"
+            color_hex: "#1B7A3B"
+            bold: true
+          - text: "0,684"
+            color_hex: "#C9440D"
+            bold: true
+          - "p < 0,001"
+      - cells:
+          - "QL — Độ dài hàng đợi"
+          - "4"
+          - text: "0,815"
+            color_hex: "#1B7A3B"
+            bold: true
+          - text: "0,612"
+            color_hex: "#1169B8"
+            bold: true
+          - "p < 0,001"
+      - cells:
+          - "PP — Quy trình & Biển báo"
+          - "3"
+          - text: "0,768"
+            color_hex: "#1B7A3B"
+            bold: true
+          - text: "0,529"
+            color_hex: "#1169B8"
+            bold: true
+          - "p = 0,002"
+      - cells:
+          - "CA — Kiosk & Check-in Online"
+          - "3"
+          - text: "0,741"
+            color_hex: "#1B7A3B"
+            bold: true
+          - "0,218"
+          - "p = 0,136 (ns)"
+      - muted: true
+        cells:
+          - "CS — Hài lòng chung (Phụ thuộc)"
+          - "3"
+          - text: "0,860"
+            color_hex: "#1B7A3B"
+            bold: true
+          - "1,000"
+          - "Biến đích"
+    caption: "Tất cả 5 thang đo đạt α > 0,74; riêng SS và QL có tương quan mạnh nhất với sự hài lòng (p < 0,001)."
+
+  - archetype: hero_kpi_plus_ranked_bars
+    section: 4
+    section_label: "Phần 4: Kết quả (4/4)"
+    micro_topic: "Hồi quy đa biến OLS"
+    title: "Hồi Quy OLS: Tốc Độ Xử Lý (SS) Chi Phối Mạnh Nhất Sự Hài Lòng"
+    hero_card:
+      eyebrow: "TRỌNG SỐ CHUẨN HÓA CAO NHẤT"
+      metric: "β =\n0,531"
+      headline: "Tốc độ xử lý tại quầy (SS)"
+      substat: "t = 4,42 • p < 0,001 (rất có ý nghĩa)"
+      diagnostics:
+        - "Độ phù hợp: R² hiệu chỉnh = 0,533 (53,3%)"
+        - "Kiểm định F = 14,42 (p < 0,001) • VIF = 1,48"
+      color: "peach"
+    ranked_card:
+      title: "So sánh trọng số chuẩn hóa |β| các nhân tố"
+      bars:
+        - label: "SS — Tốc độ xử lý quầy"
+          value_label: "β = +0,531 ***"
+          pct: 100.0
+          color: "peach"
+          highlight: true
+        - label: "QL — Độ dài & chờ hàng"
+          value_label: "β = +0,284 *"
+          pct: 53.5
+          color: "blue"
+        - label: "PP — Quy trình & biển báo"
+          value_label: "β = +0,156 (ns)"
+          pct: 29.4
+          color: "lavender"
+        - label: "CA — Hỗ trợ Kiosk / App"
+          value_label: "β = -0,015 (ns)"
+          pct: 4.5
+          color: "slate"
+
+  - archetype: priority_bento_2x2
+    section: 5
+    section_label: "Phần 5: Đề xuất & Tổng kết"
+    micro_topic: "4 giải pháp trọng tâm"
+    title: "4 Giải Pháp Ưu Tiên Dựa Trên Trọng Số Thực Nghiệm"
+    cards:
+      - eyebrow: "1. ƯU TIÊN CAO NHẤT • TÁC ĐỘNG RẤT CAO"
+        title: "Chuẩn hóa thao tác & mở quầy linh hoạt"
+        impact: "Rút ngắn thời gian phục vụ Ws, tác động trực tiếp vào nhân tố SS (β = 0,531)."
+        color: "peach"
+      - eyebrow: "2. ƯU TIÊN CAO • GIẢM CHỜ Wq"
+        title: "Tách làn gửi hành lý (Bag-Drop riêng)"
+        impact: "Tách khách đã check-in online khỏi hàng chờ truyền thống để giảm Wq."
+        color: "blue"
+      - eyebrow: "3. TRUNG HẠN • TỐI ƯU PHÂN LUỒNG"
+        title: "Bổ sung nhân sự hướng dẫn Kiosk"
+        impact: "Chuyển đổi tỷ lệ dùng CA thực tế, giảm tải cho cụm quầy giờ cao điểm."
+        color: "green"
+      - eyebrow: "4. HỖ TRỢ • TRẢI NGHIỆM HÀNH KHÁCH"
+        title: "Đồng bộ biển báo điện tử theo khung giờ"
+        impact: "Hiển thị thời gian chờ dự kiến giúp hành khách chủ động chọn làn phù hợp."
+        color: "lavender"
+
+  - archetype: closing_synthesis
+    eyebrow: "Phần 5: Tổng kết nghiên cứu"
+    title: "Ba Kết Luận Cốt Lõi Từ Nghiên Cứu Thực Nghiệm"
+    cards:
+      - title: "Điểm nghẽn LoS E rõ rệt"
+        body: "39,6% hành khách chờ trên 30 phút; Wq chiếm gần 70% tổng thời gian."
+        color: "gold"
+      - title: "Tốc độ xử lý là đòn bẩy #1"
+        body: "Mô hình OLS giải thích 53,3% biến thiên với SS dẫn đầu (β = 0,531)."
+        color: "blue"
+      - title: "Hiệu quả mở quầy tức thì"
+        body: "Mở đủ 4 quầy giúp tổng thời gian Wt giảm tới 67% so với đỉnh nghẽn."
+        color: "mint"
+    thank_you: "THANK YOU FOR YOUR ATTENTION"
+    closing_line: "Nhóm 12 • Học viện Hàng không Việt Nam — Trân trọng cảm ơn Quý Thầy Cô đã lắng nghe!"
+
+  - archetype: image_sources
+    section: 5
+    section_label: "Phụ lục"
+    micro_topic: "Nguồn hình ảnh & Tư liệu"
+    title: "Image Sources & Visual Attribution"
+    card_title: "Tư liệu minh họa sử dụng trong bài trình bày"
+    sources:
+      - image: "assets/sample_terminal_scene.png"
+        caption: "Minh họa khu vực làm thủ tục nhà ga T1 & phân luồng Kiosk"
+        url: "examples/assets/sample_terminal_scene.png"
+        source: "bento-slides synthetic SVG illustration (MIT License)"

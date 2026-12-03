@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bento Slides"
+  short_description: "Build editable 16:9 bento soft-card PowerPoint (.pptx) decks with visual QA"
+  default_prompt: "Use $bento-slides to build an editable 16:9 PowerPoint deck in the soft bento style and verify every slide visually."

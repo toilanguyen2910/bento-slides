@@ -1,0 +1,165 @@
+theme:
+  heading_font: "Segoe UI"
+  body_font: "Segoe UI"
+  section_colors: ["blue", "green", "peach", "lavender", "green"]
+  show_slide_numbers: true
+
+slides:
+  - archetype: cover_hero
+    top_left: "Acme Cloud Platform • Product Analytics"
+    top_right: "Q4 Operations Review"
+    eyebrow: "EXECUTIVE PERFORMANCE BRIEFING"
+    title: "Cutting Onboarding Latency by 44% Through Guided Setup"
+    subtitle: "Telemetry synthesis across 18,400 enterprise workspaces and 4 regional clusters"
+    bottom_left: "Platform Growth & Reliability Team"
+    bottom_right: "San Francisco • December 2026"
+
+  - archetype: table_plus_agenda
+    section: 1
+    section_label: "Section 1: Overview"
+    micro_topic: "Scope & Agenda"
+    title: "Quarterly Telemetry Covers Four Core Regions and Five Pillars"
+    left_card:
+      title: "Cluster sampling summary"
+      color: "blue"
+      table:
+        columns: ["Region", "Workspaces", "Median TTFV"]
+        col_widths: [1.8, 1.8, 1.8]
+        rows:
+          - highlight: true
+            cells: ["US-West", "7,420", "11.4 min"]
+          - cells: ["EU-Central", "5,180", "14.2 min"]
+          - cells: ["AP-Southeast", "3,640", "18.9 min"]
+          - cells: ["US-East", "2,160", "12.6 min"]
+    right_agenda:
+      title: "Briefing structure"
+      color: "lavender"
+      items:
+        - "1. Regional sampling & latency baseline"
+        - "2. Four activation bottlenecks modeled"
+        - "3. Step-by-step funnel latency breakdown"
+        - "4. Regression drivers & conversion lift"
+        - "5. Q1 engineering priorities"
+
+  - archetype: bento_2x2_to_target
+    section: 2
+    section_label: "Section 2: Architecture"
+    micro_topic: "Activation Drivers"
+    title: "Four Measurable Friction Points Govern First-Session Completion"
+    cards:
+      - icon: "clock"
+        color: "blue"
+        title: "Provisioning Latency"
+        description: "Cold container warm-up adds 4.2 minutes before the first workspace load."
+      - icon: "shield-check"
+        color: "green"
+        title: "SSO Verification"
+        description: "Automated domain claims cut manual IT approval tickets in half."
+      - icon: "sliders"
+        color: "lavender"
+        title: "Template Defaults"
+        description: "Pre-seeded dashboards reduce empty-state drop-off during setup."
+      - icon: "zap"
+        color: "peach"
+        title: "Guided API Keys"
+        description: "One-click scoped token creation eliminates CLI copy errors."
+    target:
+      eyebrow: "PRIMARY OUTCOME"
+      title: "Day-7 Workspace Activation"
+      formula: "Target: ≥ 72% active teams within 7 days of signup"
+
+  - archetype: stacked_column_chart
+    section: 3
+    section_label: "Section 3: Telemetry"
+    micro_topic: "Cohort Latency Breakdown"
+    title: "Setup Time Dropped From 27.6m to 13.8m After Guided Provisioning"
+    legend:
+      - label: "Provisioning wait (min)"
+        color: "blue"
+      - label: "Manual configuration (min)"
+        color: "peach"
+    kpi_strip: "Baseline: 24.1m • Post-Release: 13.8m (-42.7%)"
+    y_max: 32.0
+    columns:
+      - label: "Week 1"
+        sublabel: "Legacy"
+        series_a: 16.4
+        series_b: 9.2
+        total_label: "25.6m"
+      - label: "Week 2"
+        sublabel: "Legacy"
+        series_a: 18.2
+        series_b: 9.4
+        total_label: "27.6m"
+        highlight_color: "coral"
+      - label: "Week 3"
+        sublabel: "Canary"
+        series_a: 13.0
+        series_b: 7.5
+        total_label: "20.5m"
+      - label: "Week 4"
+        sublabel: "Beta 50%"
+        series_a: 9.8
+        series_b: 6.2
+        total_label: "16.0m"
+      - label: "Week 5"
+        sublabel: "GA Rollout"
+        series_a: 8.1
+        series_b: 5.7
+        total_label: "13.8m"
+        highlight_color: "green"
+    callout:
+      lead: "Key finding"
+      text: "Pre-warming runtime pools during signup removed 10.1 minutes of idle waiting across Week 5 GA cohorts."
+      color: "peach"
+
+  - archetype: hero_kpi_plus_ranked_bars
+    section: 4
+    section_label: "Section 4: Impact"
+    micro_topic: "Conversion Drivers"
+    title: "Template Pre-Seeding Explains 48.2% of Variance in Day-7 Retention"
+    hero_card:
+      eyebrow: "TOP ACTIVATION DRIVER"
+      metric: "+44%"
+      headline: "Faster Time-to-First-Value"
+      substat: "Cohort lift across 6,200 new teams (p < 0.001)"
+      diagnostics:
+        - "Model fit: Adjusted R² = 0.482 (48.2%)"
+        - "F-stat = 22.8 (p < 0.001) • Max VIF = 1.31"
+      color: "peach"
+    ranked_card:
+      title: "Standardized impact |β| across onboarding stages"
+      bars:
+        - label: "Pre-seeded workspace templates"
+          value_label: "β = +0.486 ***"
+          pct: 100.0
+          color: "peach"
+          highlight: true
+        - label: "Sub-10m container provisioning"
+          value_label: "β = +0.341 **"
+          pct: 70.2
+          color: "blue"
+        - label: "Self-serve SSO domain claim"
+          value_label: "β = +0.214 *"
+          pct: 44.0
+          color: "lavender"
+        - label: "In-app checklist nudges"
+          value_label: "β = +0.092 (ns)"
+          pct: 18.9
+          color: "slate"
+
+  - archetype: closing_synthesis
+    eyebrow: "Section 5: Q1 Commitments"
+    title: "Three Engineering Actions Locked for Q1"
+    cards:
+      - title: "Default pre-warming"
+        body: "Extend warm cluster pools to AP-Southeast to bring median setup under 14m."
+        color: "gold"
+      - title: "Zero-copy templates"
+        body: "Ship industry starter packs automatically based on workspace role."
+        color: "blue"
+      - title: "Live latency SLO"
+        body: "Alert on p95 onboarding stalls exceeding 18 minutes across any cluster."
+        color: "mint"
+    thank_you: "THANK YOU FOR YOUR ATTENTION"
+    closing_line: "Platform Analytics • Built with bento-slides"

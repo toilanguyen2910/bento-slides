@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bento-slides"
+version = "1.0.0"
+description = "Create editable 16:9 PowerPoint (.pptx) decks with cool ice-white bento cards, semantic pastel accents, dark navy bookends, custom charts, and automated visual QA."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "python-pptx>=1.0.0",
+    "Pillow>=10.0.0",
+    "lxml>=5.0.0",
+    "PyYAML>=6.0.0",
+    "pymupdf>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+windows = [
+    "pywin32>=306; platform_system == 'Windows'",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
