@@ -20,6 +20,35 @@ if str(_REPO_ROOT) not in sys.path:
 from scripts.layouts import ARCHETYPE_NAMES, LAYOUT_REGISTRY, render_slide  # noqa: E402
 from scripts.theme import SLIDE_H_IN, SLIDE_W_IN, ThemeConfig  # noqa: E402
 
+# 16:9 is 12192000 x 6858000 EMU; ECMA-376 preset label for that aspect is `screen16x9`.
+_SCREEN_16X9_ASPECT_TOLERANCE = 0.005
+
+
+def ensure_utf8_stdout() -> None:
+    """Force UTF-8 CLI output so non-ASCII deck paths/names never crash a cp1252 console."""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            reconfigure(encoding="utf-8", errors="backslashreplace")
+
+
+def normalize_slide_size(prs: Presentation) -> None:
+    """Label the 16:9 slide size consistently with its dimensions.
+
+    `PRESENTATION()` reuses the bundled default template, whose `<p:sldSz>` carries a stale
+    `type="screen4x3"` label. Dimensions are set separately by callers; this rewrites the label
+    to match, or drops it when the aspect is not a known preset.
+    """
+    sld_sz = prs.part._element.sldSz  # noqa: SLF001 - python-pptx exposes no public sldSz API
+    cx = int(sld_sz.get("cx") or 0)
+    cy = int(sld_sz.get("cy") or 0)
+    if not cx or not cy:
+        return
+    if abs(cx / cy - (16 / 9)) <= _SCREEN_16X9_ASPECT_TOLERANCE:
+        sld_sz.set("type", "screen16x9")
+    else:
+        sld_sz.attrib.pop("type", None)
+
 
 def load_spec(spec_or_path: dict[str, Any] | Path | str) -> tuple[dict[str, Any], Path | None]:
     """Load a deck specification from a dict, YAML file, or JSON file."""
@@ -76,6 +105,7 @@ def build_deck(
     prs = Presentation()
     prs.slide_width = Inches(SLIDE_W_IN)
     prs.slide_height = Inches(SLIDE_H_IN)
+    normalize_slide_size(prs)
     blank_layout = prs.slide_layouts[6]
 
     for idx, slide_spec in enumerate(spec_data["slides"], start=1):
@@ -119,6 +149,7 @@ def build_deck(
 
 
 def main(argv: list[str] | None = None) -> int:
+    ensure_utf8_stdout()
     parser = argparse.ArgumentParser(
         description="Build an editable 16:9 Bento Soft-Card PowerPoint deck from YAML/JSON."
     )

@@ -5,7 +5,7 @@ description: |
   Use when building research reports, academic defenses, project check-ins, analytics reviews, or Vietnamese/English slide decks as native .pptx files instead of static HTML or generic templates.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Bento Slides
